@@ -1,12 +1,32 @@
-//
 // SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-FileCopyrightText: 2023 ArrowOS
 // SPDX-License-Identifier: Apache-2.0
 //
 
 cc_library_static {
-    name: "libcameraservice_extension.bangkk",
+    name: "libcamera_service_extension.bangkk",
     srcs: ["CameraProviderExtension.cpp"],
     include_dirs: [
         "frameworks/av/services/camera/libcameraservice/common"
     ],
+}
+
+android_app {
+    name: "DubaiCameraService",
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.aidl",
+    ],
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+    required: ["privapp-permissions-dubaicameraservice.xml"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-dubaicameraservice.xml",
+    src: "privapp-permissions-dubaicameraservice.xml",
+    system_ext_specific: true,
+    sub_dir: "permissions",
 }
