@@ -27,3 +27,12 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=motorola/bangkk_g/bangkk:15/V1TCS35H.88-16-8/2762f-8b2b3d:user/release-keys \
     DeviceProduct=bangkk_g
 
+# Lunaris Flags
+TARGET_CUSTOM_UDFPS := true
+WITH_GMS := true
+USE_REALITY_ENGINE := true
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+SURFACE_FLINGER_BOOST := true
+WITH_BCR := true
+USE_ADVANCED_DISPLAY_COLOR := true

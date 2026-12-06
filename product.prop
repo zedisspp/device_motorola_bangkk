@@ -7,3 +7,6 @@ ro.opa.device_model_id=motorola-bangkk
 
 # Motorola
 ro.mot.build.customerid=global
+
+# Lunaris Maintainer
+ro.lunaris.maintainer=Zediss
