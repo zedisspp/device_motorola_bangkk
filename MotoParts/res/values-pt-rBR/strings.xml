@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MotoParts</string>
+    <string name="motoparts_summary">Resolução da tela e mais</string>
+    <string name="resolution_title">Resolução da tela</string>
+    <string name="preset_hd">HD+</string>
+    <string name="preset_balanced">Equilibrada</string>
+    <string name="preset_fhd">Full HD+</string>
+    <string name="preset_qhd">QHD+</string>
+    <string name="preset_native">Nativa</string>
+    <string name="native_fmt">%1$s (nativa)</string>
+    <string name="resolution_hint">Escala a resolução lógica. O painel continua nativo e a taxa de atualização não muda. Resolução menor significa menos carga na GPU.</string>
+    <string name="apply_failed">Não foi possível trocar a resolução</string>
+    <string name="keep_title">Manter essa resolução?</string>
+    <string name="keep_msg">Voltando em %1$d s</string>
+    <string name="keep">Manter</string>
+    <string name="revert">Reverter</string>
+</resources>
