@@ -15,4 +15,19 @@
     <string name="keep_msg">Reverting in %1$d s</string>
     <string name="keep">Keep</string>
     <string name="revert">Revert</string>
+    <string name="alarm_title">Battery alarm</string>
+    <string name="alarm_enable">Enable alarm</string>
+    <string name="alarm_on_fmt">On · %1$d%%</string>
+    <string name="alarm_off">Off</string>
+    <string name="alarm_level">Charge level</string>
+    <string name="alarm_mode_sound">Ring until stopped</string>
+    <string name="alarm_mode_notify">Notification only</string>
+    <string name="alarm_hint">Alerts when the battery reaches the chosen level while charging.</string>
+    <string name="alarm_stop">Stop</string>
+    <string name="alarm_fired_title">Battery charged</string>
+    <string name="alarm_fired_text">Battery reached %1$d%%</string>
+    <string name="alarm_monitor_text">Alarm set to %1$d%%</string>
+    <string name="channel_monitor">Alarm monitoring</string>
+    <string name="channel_alarm">Battery alarm</string>
+    <string name="channel_notify">Battery notification</string>
 </resources>
