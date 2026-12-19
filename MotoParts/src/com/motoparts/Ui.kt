@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.TextView
 
 fun Context.dp(v: Int): Int = (v * resources.displayMetrics.density + 0.5f).toInt()
@@ -131,6 +132,55 @@ object Ui {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
         ).apply { topMargin = if (pos == FIRST || pos == SINGLE) 0 else c.dp(2) }
         return row
+    }
+
+    fun gap(c: Context): View = View(c).apply {
+        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, c.dp(12))
+    }
+
+    fun slider(c: Context, title: String, min: Int, max: Int, value: Int, onDone: (Int) -> Unit): View {
+        val box = LinearLayout(c).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(c.dp(24), c.dp(16), c.dp(24), c.dp(8))
+            background = cardBg(c, SINGLE)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        val head = LinearLayout(c).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        head.addView(TextView(c).apply {
+            text = title
+            textSize = 17f
+            setTextColor(onSurface(c))
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        val label = TextView(c).apply {
+            text = "$value%"
+            textSize = 17f
+            setTextColor(primary(c))
+        }
+        head.addView(label)
+        box.addView(head)
+        box.addView(SeekBar(c).apply {
+            this.max = max - min
+            progress = value - min
+            progressTintList = ColorStateList.valueOf(primary(c))
+            thumbTintList = ColorStateList.valueOf(primary(c))
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(s: SeekBar, p: Int, fromUser: Boolean) {
+                    label.text = "${p + min}%"
+                }
+
+                override fun onStartTrackingTouch(s: SeekBar) {}
+
+                override fun onStopTrackingTouch(s: SeekBar) {
+                    onDone(s.progress + min)
+                }
+            })
+        })
+        return box
     }
 
     fun note(c: Context, text: String): View = TextView(c).apply {

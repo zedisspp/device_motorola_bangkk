@@ -13,6 +13,7 @@ class MotoPartsActivity : BaseActivity() {
 
     private val entries = listOf(
         Entry(R.string.resolution_title, { resolutionSummary() }, ResolutionActivity::class.java),
+        Entry(R.string.alarm_title, { alarmSummary() }, BatteryAlarmActivity::class.java),
     )
 
     override fun onResume() {
@@ -26,6 +27,10 @@ class MotoPartsActivity : BaseActivity() {
             )
         }
     }
+
+    private fun alarmSummary(): String =
+        if (BatteryAlarm.enabled(this)) getString(R.string.alarm_on_fmt, BatteryAlarm.target(this))
+        else getString(R.string.alarm_off)
 
     private fun resolutionSummary(): String? = try {
         val m = DisplayController.current()

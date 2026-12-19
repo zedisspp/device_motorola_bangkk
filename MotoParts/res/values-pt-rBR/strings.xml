@@ -15,4 +15,19 @@
     <string name="keep_msg">Voltando em %1$d s</string>
     <string name="keep">Manter</string>
     <string name="revert">Reverter</string>
+    <string name="alarm_title">Alarme de bateria</string>
+    <string name="alarm_enable">Ativar alarme</string>
+    <string name="alarm_on_fmt">Ligado · %1$d%%</string>
+    <string name="alarm_off">Desligado</string>
+    <string name="alarm_level">Nível de carga</string>
+    <string name="alarm_mode_sound">Tocar até parar</string>
+    <string name="alarm_mode_notify">Só notificar</string>
+    <string name="alarm_hint">Avisa quando a bateria chegar no nível escolhido durante a carga.</string>
+    <string name="alarm_stop">Parar</string>
+    <string name="alarm_fired_title">Bateria carregada</string>
+    <string name="alarm_fired_text">A bateria chegou a %1$d%%</string>
+    <string name="alarm_monitor_text">Alarme em %1$d%%</string>
+    <string name="channel_monitor">Monitoramento do alarme</string>
+    <string name="channel_alarm">Alarme de bateria</string>
+    <string name="channel_notify">Notificação de bateria</string>
 </resources>
