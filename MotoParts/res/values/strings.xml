@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MotoParts</string>
+    <string name="motoparts_summary">Screen resolution and more</string>
+    <string name="resolution_title">Screen resolution</string>
+    <string name="preset_hd">HD+</string>
+    <string name="preset_balanced">Balanced</string>
+    <string name="preset_fhd">Full HD+</string>
+    <string name="preset_qhd">QHD+</string>
+    <string name="preset_native">Native</string>
+    <string name="native_fmt">%1$s (native)</string>
+    <string name="resolution_hint">Scales the logical resolution. The panel stays native and the refresh rate does not change. Lower resolution means less GPU load.</string>
+    <string name="apply_failed">Could not change the resolution</string>
+    <string name="keep_title">Keep this resolution?</string>
+    <string name="keep_msg">Reverting in %1$d s</string>
+    <string name="keep">Keep</string>
+    <string name="revert">Revert</string>
+</resources>
