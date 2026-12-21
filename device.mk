@@ -24,6 +24,8 @@ $(call inherit-product, device/motorola/sm6375-common/common.mk)
 # MotoParts
 PRODUCT_PACKAGES += MotoParts
 
+PRODUCT_PACKAGES += GoogleCamera
+
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResDevice \

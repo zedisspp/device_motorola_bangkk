@@ -1,0 +1,17 @@
+genrule {
+    name: "GoogleCamera_apk",
+    srcs: ["GoogleCamera.apk.part*"],
+    out: ["GoogleCamera.apk"],
+    cmd: "cat $(in) > $(out)",
+}
+
+android_app_import {
+    name: "GoogleCamera",
+    apk: ":GoogleCamera_apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
