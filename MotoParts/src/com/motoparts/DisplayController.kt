@@ -19,7 +19,7 @@ object DisplayController {
     private const val DISPLAY = Display.DEFAULT_DISPLAY
 
     private val wm: IWindowManager
-        get() = WindowManagerGlobal.getWindowManagerService()
+        get() = WindowManagerGlobal.getWindowManagerService()!!
 
     private val user: Int
         get() = UserHandle.myUserId()
