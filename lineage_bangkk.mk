@@ -36,3 +36,4 @@ $(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 SURFACE_FLINGER_BOOST := true
 WITH_BCR := true
 USE_ADVANCED_DISPLAY_COLOR := true
+TARGET_USE_WALLPAPERS := false
