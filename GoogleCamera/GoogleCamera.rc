@@ -1,0 +1,9 @@
+service gcam_install /system/bin/sh /product/etc/GoogleCamera/install.sh
+    user shell
+    group shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start gcam_install
