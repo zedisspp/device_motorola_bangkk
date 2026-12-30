@@ -11,10 +11,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from bangkk device
 $(call inherit-product, device/motorola/bangkk/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common PixelOS stuff.
+$(call inherit-product, vendor/custom/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_bangkk
+PRODUCT_NAME := custom_bangkk
 PRODUCT_DEVICE := bangkk
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola
@@ -27,18 +27,17 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=motorola/bangkk_g/bangkk:15/V1TCS35H.88-16-10/925e9-976937:user/release-keys \
     DeviceProduct=bangkk_g
 
-TARGET_DISABLE_EPPE := true
-TARGET_ENABLE_BLUR := true
-TARGET_INCLUDE_AXFX := true
-AXION_CAMERA_REAR_INFO := 50,8
-AXION_CAMERA_FRONT_INFO := 16
-AXION_MAINTAINER := Zediss
-AXION_PROCESSOR := Snapdragon®_695
-PERF_GOV_SUPPORTED := true
-PERF_DEFAULT_GOV := schedutil
-PERF_ANIM_OVERRIDE := true
-TARGET_DOZE_TAP_PULSE_SUPPORTED := true
-TARGET_DOZE_DOUBLE_TAP_PULSE_SUPPORTED := true
-TARGET_DOZE_PICKUP_PULSE_SUPPORTED := true
-TARGET_DOZE_SIDE_FPS_PULSE_SUPPORTED := true
-TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
+# PixelOS Stuff
+
+WITH_GMS := true
+
+# Unofficial-OTA
+
+PRODUCT_PACKAGES += \
+    Updater
+
+PRODUCT_COPY_FILES += \
+    vendor/custom/config/permissions/privapp-permissions-custom.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-custom.xml
+
+PRODUCT_PRODUCT_PROPERTIES += \
+        net.pixelos.build_type=ci
