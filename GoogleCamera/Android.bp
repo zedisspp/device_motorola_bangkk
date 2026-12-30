@@ -5,29 +5,14 @@ genrule {
     cmd: "cat $(in) > $(out)",
 }
 
-prebuilt_etc {
+android_app_import {
     name: "GoogleCamera",
-    src: ":GoogleCamera_apk",
-    filename: "GoogleCamera.apk",
-    relative_install_path: "GoogleCamera",
+    apk: ":GoogleCamera_apk",
+    presigned: true,
+    preprocessed: true,
+    skip_preprocessed_apk_checks: true,
     product_specific: true,
-    required: [
-        "GoogleCamera_install.sh",
-        "GoogleCamera.rc",
-    ],
-}
-
-prebuilt_etc {
-    name: "GoogleCamera_install.sh",
-    src: "install.sh",
-    filename: "install.sh",
-    relative_install_path: "GoogleCamera",
-    product_specific: true,
-}
-
-prebuilt_etc {
-    name: "GoogleCamera.rc",
-    src: "GoogleCamera.rc",
-    relative_install_path: "init",
-    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
 }
